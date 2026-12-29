@@ -43,28 +43,28 @@ def write_outputs(metrics: dict, summary: pd.DataFrame, notes: list) -> None:
 def analyse_travel_agency_margin_analysis():
     df = load_data()
 
-    df["kpi"] = df["gross_profit_aed"] / df["gross_bookings_aed"] * 100
+    df["net_margin_pct"] = df["gross_profit_aed"] / df["gross_bookings_aed"] * 100
     if "operating_cost_aed" in df.columns:
-        df["secondary_ratio"] = df["operating_cost_aed"] / df["gross_bookings_aed"] * 100
-    df = df.sort_values("kpi", ascending=False)
+        df["operating_cost_ratio_pct"] = df["operating_cost_aed"] / df["gross_bookings_aed"] * 100
+    df = df.sort_values("net_margin_pct", ascending=False)
     weighted = df["gross_profit_aed"].sum() / df["gross_bookings_aed"].sum() * 100
     best, worst = df.iloc[0], df.iloc[-1]
     metrics = {
         "Segments compared": int(len(df)),
-        "Weighted-average KPI": round(float(weighted), 4),
+        "Weighted-average Net margin %": round(float(weighted), 4),
         "Best segment": str(best["product"]),
-        "Best KPI": round(float(best["kpi"]), 4),
+        "Highest Net margin %": round(float(best["net_margin_pct"]), 4),
         "Weakest segment": str(worst["product"]),
-        "Weakest KPI": round(float(worst["kpi"]), 4),
-        "Best-to-weakest gap": round(float(best["kpi"] - worst["kpi"]), 4),
-        "Segments above weighted average": int((df["kpi"] > weighted).sum()),
+        "Lowest Net margin %": round(float(worst["net_margin_pct"]), 4),
+        "Net margin % range": round(float(best["net_margin_pct"] - worst["net_margin_pct"]), 4),
+        "Segments above weighted average": int((df["net_margin_pct"] > weighted).sum()),
         "Total gross_profit_aed": round(float(df["gross_profit_aed"].sum()), 2),
         "Total gross_bookings_aed": round(float(df["gross_bookings_aed"].sum()), 2),
     }
-    cols = ["product", "gross_profit_aed", "gross_bookings_aed", "kpi"] + (["secondary_ratio"] if "secondary_ratio" in df.columns else [])
+    cols = ["product", "gross_profit_aed", "gross_bookings_aed", "net_margin_pct"] + (["operating_cost_ratio_pct"] if "operating_cost_ratio_pct" in df.columns else [])
     summary = df[cols].round(4)
     notes = [
-        f"{best['product']} leads at {best['kpi']:.2f} vs a weighted average of {weighted:.2f}; {worst['product']} trails at {worst['kpi']:.2f}.",
+        f"{best['product']} leads at {best['net_margin_pct']:.2f} vs a weighted average of {weighted:.2f}; {worst['product']} trails at {worst['net_margin_pct']:.2f}.",
         "Weighted average (totals ratio) is used instead of a simple mean so large segments carry their proper weight.",
         "Next step in practice: split the gap into price/rate, volume/mix and cost effects before setting targets.",
     ]

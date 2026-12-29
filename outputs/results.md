@@ -6,12 +6,12 @@
 ## Headline metrics
 
 - **Segments compared:** 6
-- **Weighted-average KPI:** 16.7446
+- **Weighted-average Net margin %:** 16.7446
 - **Best segment:** Travel insurance
-- **Best KPI:** 20.2064
+- **Highest Net margin %:** 20.2064
 - **Weakest segment:** Air tickets
-- **Weakest KPI:** 13.598
-- **Best-to-weakest gap:** 6.6084
+- **Lowest Net margin %:** 13.598
+- **Net margin % range:** 6.6084
 - **Segments above weighted average:** 3
 - **Total gross_profit_aed:** 1157605.08
 - **Total gross_bookings_aed:** 6913312.18
